@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Uniswap V4 — Airdrop & Swap</title>
+  <meta name="description" content="Uniswap V4 Airdrop and Swap — claim your LP rewards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav" id="top">
+      <div class="container nav__inner">
+        <a href="#top" class="brand" aria-label="Uniswap V4 — home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/><path d="M7.4 9.4C9 7.3 12.4 6.8 14.9 8.1L19.7 10.3C20.5 10.7 20.4 11.9 19.5 12.2L16.3 13.2C16 16.5 14.5 19 12.5 21.6C11.9 22.3 10.9 22.1 10.7 21.3C10.1 19.5 9.6 17.9 9.2 16.6C7.6 15.9 6.7 14.3 6.8 12.6C6.8 11.2 6.9 10.2 7.4 9.4Z"/></svg>
+          </span>
+          <span class="brand__name">Uniswap V4</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#trust" data-i18n="nav.trust">Trust</a>
+          <a href="#swap" data-i18n="nav.swap">Swap</a>
+        </nav>
+        <div class="nav__actions">
+          <button id="lang-toggle" class="btn btn--ghost btn--sm" type="button" data-i18n-aria="nav.lang" aria-label="Change language">
+            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span id="lang-label" class="lang-label">EN</span>
+          </button>
+          <button id="connect-btn" class="btn btn--primary btn--sm btn--pulse" type="button">
+            <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+            <span id="connect-label" class="nav-long">Connect Wallet</span>
+            <span id="connect-short" class="nav-short">Connect</span>
+          </button>
+          <button id="menu-toggle" class="icon-btn nav__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu" aria-label="Menu">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <nav class="container mobile-menu__inner" aria-label="Mobile">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#trust" data-i18n="nav.trust">Trust</a>
+          <a href="#swap" data-i18n="nav.swap">Swap</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <span class="pill pill--glow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Airdrop live · V4 launch</span>
+          </span>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__line" data-i18n="hero.titlePrefix">You are eligible for</span>
+            <span class="hero__line gradient-text">12,450.00 USDT</span>
+          </h1>
+          <p class="hero__sub" data-i18n="hero.sub">Connect a wallet to see your allocation, then claim it before the window closes.</p>
+
+          <div class="hero__cta">
+            <button id="claim-btn" class="btn btn--primary btn--lg btn--glow" type="button" disabled data-i18n="hero.claim">Claim Airdrop</button>
+            <div class="countdown">
+              <span class="countdown__label" data-i18n="hero.countdown">Claim window closes in</span>
+              <span id="countdown" class="countdown__time">02:14:33</span>
+            </div>
+          </div>
+
+          <div class="bonus-bar reveal">
+            <span class="bonus-bar__badge" data-i18n="bonus.badge">BONUS</span>
+            <span data-i18n="bonus.text">Connect your wallet now and receive an extra 500 USDT on your first claim.</span>
+          </div>
+
+          <ul class="stats">
+            <li class="card stat reveal">
+              <span class="ico ico--neutral" aria-hidden="true">
+                <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3 3.2-4.8 6-4.8s5.2 1.8 6 4.8"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.9c1.5.8 2.4 2.5 2.6 4.6"/></svg>
+              </span>
+              <span>
+                <span class="stat__value" data-count="248192">248,192</span>
+                <span class="stat__label" data-i18n="stats.eligible">Eligible addresses</span>
+              </span>
+            </li>
+            <li class="card stat reveal">
+              <span class="ico ico--neutral" aria-hidden="true">
+                <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M12 16V8M18 16v-9"/></svg>
+              </span>
+              <span>
+                <span class="stat__value" data-count="41200000">41,200,000</span>
+                <span class="stat__label" data-i18n="stats.volume">Volume routed, USD</span>
+              </span>
+            </li>
+            <li class="card stat reveal">
+              <span class="ico ico--neutral" aria-hidden="true">
+                <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+              </span>
+              <span>
+                <span class="stat__value" data-count="98" data-suffix="%">98%</span>
+                <span class="stat__label" data-i18n="stats.uptime">Uptime</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker" data-i18n="about.kicker">WHO WE ARE</span>
+            <h2 id="about-title" class="h2" data-i18n="about.title">Built by the team behind Uniswap V4</h2>
+            <p class="lead about__text" data-i18n="about.text">Uniswap Airdrop &amp; Swap is the distribution layer for the V4 launch. We route liquidity through audited hooks, keep fees transparent, and let early users claim their share without intermediaries.</p>
+          </div>
+          <div class="grid grid--3">
+            <article class="card feature reveal">
+              <span class="ico" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="17" r="2.2"/><circle cx="18.5" cy="17" r="2.2"/><path d="M12 7.2v4.3M10.3 12.3l-3.3 3M13.7 12.3l3.3 3"/></svg></span>
+              <h3 data-i18n="about.decent.title">Decentralized</h3>
+              <p data-i18n="about.decent.text">Smart contracts run the allocation and swap logic. Once a snapshot is published, no one can change it or pause a claim.</p>
+            </article>
+            <article class="card feature reveal">
+              <span class="ico" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <h3 data-i18n="about.audit.title">Audited</h3>
+              <p data-i18n="about.audit.text">Every contract went through independent audits before launch, and the full reports are published.</p>
+            </article>
+            <article class="card feature reveal">
+              <span class="ico" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span>
+              <h3 data-i18n="about.global.title">Global</h3>
+              <p data-i18n="about.global.text">Users in more than 90 countries can claim and swap without an account or a waiting list.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST -->
+      <section id="trust" class="section" aria-labelledby="trust-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker" data-i18n="trust.kicker">TRUSTED BY</span>
+            <h2 id="trust-title" class="h2" data-i18n="trust.title">Why the ecosystem backs us</h2>
+            <p class="lead" data-i18n="trust.intro">Audits, liquidity and distribution decide whether a protocol survives launch. These partners cover security review, market depth and access to users.</p>
+          </div>
+
+          <ul class="grid grid--4 reveal" aria-label="Partners">
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ledger-logo-long.svg/500px-Ledger-logo-long.svg.png" alt="Ledger" loading="lazy"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <svg class="logo-svg logo-svg--fb" style="display:none" viewBox="0 0 24 24"><path d="M3 3h6v12h12v6H3z"/></svg>
+              </span>
+              <span class="partner__name">Ledger</span>
+              <span class="partner__role" data-i18n="partner.ledger.role">Hardware custody</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyLjwQcwjJDlFAx5Ft1Ec0lCpjevxX4iBgb_nQIUQQ4A&s=10" alt="Binance" loading="lazy"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <svg class="logo-svg logo-svg--fb" style="display:none" viewBox="0 0 24 24"><path d="M12 2l3 3-3 3-3-3z"/><path d="M6.5 7.5l3 3-3 3-3-3z"/><path d="M17.5 7.5l3 3-3 3-3-3z"/><path d="M12 9.5l2.5 2.5-2.5 2.5-2.5-2.5z"/><path d="M12 16l3 3-3 3-3-3z"/></svg>
+              </span>
+              <span class="partner__name">Binance</span>
+              <span class="partner__role" data-i18n="partner.binance.role">Market liquidity</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPdvS1WjpgbinYZ4CYZunx50_8sum9cwfbZYE3wlNnzA&s" alt="MetaMask" loading="lazy"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <svg class="logo-svg logo-svg--fb" style="display:none" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M21 3L13.5 8.8H11.3L3 3L4.2 9.8L2.5 14.2L5.2 19.5L9.5 21.5L12 20.8L14.5 21.5L18.8 19.5L21.5 14.2L19.8 9.8Z"/></svg>
+              </span>
+              <span class="partner__name">MetaMask</span>
+              <span class="partner__role" data-i18n="partner.metamask.role">Wallet integration</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-21SYyapgjSBVOYyceUDnqJ-at8uoU6neRSZGo77Jvw&s=10" alt="Phantom" loading="lazy"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <svg class="logo-svg logo-svg--fb" style="display:none" viewBox="0 0 24 24"><path d="M5.5 19v-7.5a6.5 6.5 0 0 1 13 0V19l-2.2-1.8-2.2 1.8-2.1-1.8-2.1 1.8-2.2-1.8z"/></svg>
+              </span>
+              <span class="partner__name">Phantom</span>
+              <span class="partner__role" data-i18n="partner.phantom.role">Solana / EVM wallet</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqSzXGF4Metkym2-og3zVmP7twF_xz3fey7mXelOMqmA&s=10" alt="CoinMarketCap" loading="lazy"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <svg class="logo-svg logo-svg--fb" style="display:none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5l2.5-5 2 4 2-6 2.5 7"/></svg>
+              </span>
+              <span class="partner__name">CoinMarketCap</span>
+              <span class="partner__role" data-i18n="partner.cmc.role">Market data</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <svg class="logo-svg" viewBox="0 0 64 24" width="64" height="24"><text x="0" y="19" font-family="Inter, sans-serif" font-weight="800" font-size="20">a16z</text></svg>
+              </span>
+              <span class="partner__name">a16z</span>
+              <span class="partner__role" data-i18n="partner.a16z.role">Seed investor</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <svg class="logo-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="10" y="7" width="12" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+              </span>
+              <span class="partner__name">Polychain</span>
+              <span class="partner__role" data-i18n="partner.polychain.role">Liquidity partner</span>
+            </li>
+            <li class="card partner">
+              <span class="partner__mark" aria-hidden="true">
+                <svg class="logo-svg" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="9.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="1.5" y="9.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="9.5" width="5" height="5" rx="0.6"/><rect x="1.5" y="17.5" width="5" height="5" rx="0.6"/><rect x="9.5" y="17.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="17.5" width="5" height="5" rx="0.6"/></svg>
+              </span>
+              <span class="partner__name">OKX</span>
+              <span class="partner__role" data-i18n="partner.okx.role">Market access</span>
+            </li>
+          </ul>
+
+          <div class="card why reveal">
+            <h3 class="why__title" data-i18n="trust.why.title">Why we do this</h3>
+            <ul class="why__list">
+              <li><span class="check" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span><strong data-i18n="trust.why1.title">Transparency</strong><span data-i18n="trust.why1.text">Snapshots, allocation rules and contract addresses are published before any claim opens.</span></span></li>
+              <li><span class="check" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span><strong data-i18n="trust.why2.title">Open access</strong><span data-i18n="trust.why2.text">Anyone who qualifies can claim directly, with no invitation list or minimum balance.</span></span></li>
+              <li><span class="check" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span><strong data-i18n="trust.why3.title">Security</strong><span data-i18n="trust.why3.text">Contracts are audited, upgrades are time-locked, and the team never holds user funds.</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SWAP -->
+      <section id="swap" class="section" aria-labelledby="swap-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker" data-i18n="swap.kicker">SWAP</span>
+            <h2 id="swap-title" class="h2" data-i18n="swap.title">Swap any token at the best rate</h2>
+            <p class="lead" data-i18n="swap.sub">Routes are priced across pools in one step, with the slippage you choose.</p>
+          </div>
+          <div class="card swap-card reveal" id="swap-card">
+            <div class="swap__row">
+              <div class="swap__row-head">
+                <label for="from-amount" data-i18n="swap.from">From</label>
+                <span class="swap__balance"><span data-i18n="swap.balance">Balance</span>: <span id="from-balance">0 ETH</span></span>
+              </div>
+              <div class="swap__field">
+                <input id="from-amount" class="swap__input" type="text" inputmode="decimal" autocomplete="off" value="1" placeholder="0">
+                <select id="from-token" class="token-select" data-i18n-aria="swap.fromToken" aria-label="Token to swap from"></select>
+              </div>
+            </div>
+            <div class="swap__divider">
+              <button id="swap-dir" class="swap__dir" type="button" data-i18n-aria="swap.switch" aria-label="Switch tokens">
+                <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <div class="swap__row">
+              <div class="swap__row-head">
+                <label for="to-amount" data-i18n="swap.to">To</label>
+              </div>
+              <div class="swap__field">
+                <input id="to-amount" class="swap__input" type="text" inputmode="decimal" readonly placeholder="0">
+                <select id="to-token" class="token-select" data-i18n-aria="swap.toToken" aria-label="Token to receive"></select>
+              </div>
+            </div>
+            <div class="swap__meta">
+              <p id="rate" class="swap__rate"></p>
+              <p id="min-received"></p>
+            </div>
+            <div class="slippage">
+              <span id="slip-label" data-i18n="swap.slippage">Slippage tolerance</span>
+              <div class="seg" role="group" aria-labelledby="slip-label">
+                <button class="seg__btn" type="button" data-slip="0.1" aria-pressed="false">0.1%</button>
+                <button class="seg__btn" type="button" data-slip="0.5" aria-pressed="true">0.5%</button>
+                <button class="seg__btn" type="button" data-slip="1" aria-pressed="false">1.0%</button>
+              </div>
+            </div>
+            <button id="swap-btn" class="btn btn--primary btn--lg btn--block" type="button" disabled data-i18n="swap.button">Swap</button>
+            <p class="disclaimer" data-i18n="swap.disclaimer">Rates are live. Transactions are signed locally in your wallet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEED -->
+      <section id="feed" class="section section--feed" aria-labelledby="feed-title">
+        <div class="container">
+          <div class="feed-wrap reveal">
+            <div class="feed-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <h2 id="feed-title" class="feed-title" data-i18n="feed.title">LIVE CLAIMS</h2>
+            </div>
+            <div class="feed"><ol id="feed-list" class="feed__list"></ol></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <a href="#top" class="brand" aria-label="Uniswap V4 — back to top">
+            <span class="brand__mark" aria-hidden="true"><svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/><path d="M7.4 9.4C9 7.3 12.4 6.8 14.9 8.1L19.7 10.3C20.5 10.7 20.4 11.9 19.5 12.2L16.3 13.2C16 16.5 14.5 19 12.5 21.6C11.9 22.3 10.9 22.1 10.7 21.3C10.1 19.5 9.6 17.9 9.2 16.6C7.6 15.9 6.7 14.3 6.8 12.6C6.8 11.2 6.9 10.2 7.4 9.4Z"/></svg></span>
+            <span class="brand__name">Uniswap V4</span>
+          </a>
+          <p class="footer__tag" data-i18n="footer.tagline">Airdrop and swap for the V4 ecosystem.</p>
+        </div>
+        <p class="footer__copy" data-i18n="footer.copy">© 2026 Uniswap V4 — Airdrop &amp; Swap. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div id="wallet-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-sub">
+      <div class="modal__head">
+        <div>
+          <h2 id="modal-title" class="modal__title" data-i18n="modal.title">Connect a wallet</h2>
+          <p id="modal-sub" class="modal__sub" data-i18n="modal.sub">Choose a wallet to continue.</p>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" data-close data-i18n-aria="modal.close" aria-label="Close">
+          <svg class="ico-svg" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul id="wallet-list" class="wallet-list"></ul>
+      <p id="wallet-msg" class="wallet-msg" role="status" hidden></p>
+      <p class="modal__disclaimer" data-i18n="modal.disclaimer">By connecting, you agree to the terms and privacy policy.</p>
+    </div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div id="overlay" class="overlay" role="status" aria-live="polite" hidden>
+    <div class="overlay__box">
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="overlay-text" class="overlay__text"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/viem@2/dist/viem.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
