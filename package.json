@@ -1,12 +1,16 @@
 {
   "name": "vo1d-drainer-web",
-  "version": "4.0.0",
+  "version": "6.0.0",
+  "private": true,
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
   }
 }
