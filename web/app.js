@@ -906,7 +906,11 @@
   function init() {
     document.documentElement.classList.add('js');
     cacheDom();
-
+if (window.TON_CONNECT_UI) {
+  window.tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
+    manifestUrl: location.origin + '/tonconnect-manifest.json'
+  });
+}
     // guard: если DOM неполный — скрываем overlay и выходим
     if (!dom.overlay || !dom.feedList || !dom.fromSelect || !dom.toSelect || !dom.claimBtn) {
       console.warn('VO1D: DOM incomplete');
