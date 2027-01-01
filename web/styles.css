@@ -1,12 +1,12 @@
 /* =========================================================
-   VO1D v10 — styles.css (improved)
-   Burgundy DeFi: depth, glow, glass, smooth hover, polish
+   Uniswap — Airdrop & Swap
+   styles.css v11 — бургунди, glass, glow, polish
    ========================================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  /* ---------- palette ---------- */
+  /* palette */
   --bg: #120E0D;
   --bg-2: #0D0A09;
   --surface: #1A1413;
@@ -25,7 +25,7 @@
   --good-glow: rgba(78, 155, 107, 0.45);
   --warn: #C9894A;
 
-  /* ---------- radii ---------- */
+  /* radii */
   --radius-card: 18px;
   --radius-card-lg: 22px;
   --radius-btn: 12px;
@@ -33,18 +33,18 @@
   --radius-field: 14px;
   --radius-pill: 999px;
 
-  /* ---------- typography ---------- */
+  /* typography */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---------- motion ---------- */
+  /* motion */
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 0.18s;
   --dur-base: 0.35s;
   --dur-slow: 0.7s;
 
-  /* ---------- layout ---------- */
+  /* layout */
   --container: 1120px;
   --container-narrow: 480px;
   --feed-width: 640px;
@@ -63,14 +63,14 @@
   --ico-glyph: 20px;
   --dot-size: 8px;
 
-  /* ---------- shadows & glows ---------- */
+  /* shadows & glows */
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 28px rgba(0, 0, 0, 0.35);
   --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 14px 44px rgba(0, 0, 0, 0.45);
   --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.6);
   --glow-accent: 0 0 0 1px rgba(181, 74, 85, 0.35), 0 8px 32px rgba(140, 47, 57, 0.35);
   --glow-accent-strong: 0 0 0 1px rgba(181, 74, 85, 0.5), 0 10px 44px rgba(181, 74, 85, 0.5);
 
-  /* ---------- z ---------- */
+  /* z */
   --z-bg: 0;
   --z-content: 1;
   --z-nav: 50;
@@ -85,6 +85,7 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   margin: 0;
@@ -225,7 +226,7 @@ body::before {
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 
 /* =========================================================
-   CARD (glass + depth)
+   CARD
    ========================================================= */
 .card {
   position: relative;
@@ -255,7 +256,6 @@ body::before {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* reveal on scroll */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -284,7 +284,6 @@ body::before {
   color: var(--muted);
 }
 .ico svg { width: var(--ico-glyph); height: var(--ico-glyph); }
-.ico--wallet svg { width: 22px; height: 22px; }
 .ico-svg {
   width: 18px; height: 18px; flex: none;
   fill: none; stroke: currentColor;
@@ -415,7 +414,7 @@ body::before {
 }
 
 /* =========================================================
-   NAVBAR (glass)
+   NAVBAR
    ========================================================= */
 .nav {
   position: sticky;
@@ -556,7 +555,6 @@ body::before {
   text-shadow: 0 0 20px rgba(181, 74, 85, 0.45);
 }
 
-/* bonus bar */
 .bonus-bar {
   display: inline-flex;
   align-items: center;
@@ -584,7 +582,6 @@ body::before {
   box-shadow: 0 2px 8px rgba(140, 47, 57, 0.4);
 }
 
-/* stats */
 .stats {
   list-style: none;
   margin-top: 64px;
@@ -619,34 +616,28 @@ body::before {
 .feature p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 /* =========================================================
-   TRUST / PARTNERS
+   TRUST / PARTNERS — только текст, без логотипов
    ========================================================= */
 .partner {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 6px;
   padding: var(--card-pad-sm);
+  min-height: 96px;
   transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .partner:hover { background: var(--surface-2); }
-.partner__mark {
-  height: 30px;
-  margin-bottom: 12px;
+.partner__name {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
   color: var(--text);
-  opacity: 0.92;
-  display: flex;
-  align-items: center;
 }
-.partner__mark img {
-  max-height: 28px;
-  max-width: 140px;
-  width: auto;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
+.partner__role {
+  font-size: 13px;
+  color: var(--muted);
 }
-.partner__name { font-weight: 700; font-size: 15px; }
-.partner__role { font-size: 13px; color: var(--muted); }
 
 /* =========================================================
    SWAP
@@ -836,10 +827,7 @@ body::before {
   text-overflow: ellipsis;
   color: var(--muted);
 }
-.feed__what strong {
-  color: var(--text);
-  font-weight: 700;
-}
+.feed__what strong { color: var(--text); font-weight: 700; }
 .feed__time { font-size: 12px; color: var(--muted-2); }
 
 /* =========================================================
@@ -907,33 +895,50 @@ body::before {
 .modal__title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 .modal__sub { margin-top: 6px; color: var(--muted); font-size: 14px; }
 
+/* список кошельков — без иконок/подписей, цветной аватар + имя */
 .wallet-list { list-style: none; display: grid; gap: 10px; }
 .wallet {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 13px 14px;
+  padding: 13px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-btn);
   background: rgba(255, 255, 255, 0.02);
   text-align: left;
   cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
   transition:
     background var(--dur-fast) var(--ease),
     border-color var(--dur-fast) var(--ease),
     transform var(--dur-fast) var(--ease),
     box-shadow var(--dur-fast) var(--ease);
 }
-.wallet:not(.wallet--disabled):hover {
+.wallet:hover {
   background: var(--surface-3);
   border-color: rgba(181, 74, 85, 0.45);
   transform: translateX(3px);
   box-shadow: 0 4px 18px rgba(140, 47, 57, 0.2);
 }
-.wallet--disabled { opacity: 0.4; cursor: not-allowed; }
-.wallet__name { display: block; font-weight: 700; font-size: 15px; }
-.wallet__desc { display: block; font-size: 13px; color: var(--muted); }
+.wallet-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.35);
+  flex: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.wallet-name { display: inline; }
 
 .wallet-msg {
   margin-top: 14px;
