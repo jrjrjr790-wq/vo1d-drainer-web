@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title data-i18n="meta.title">Uniswap — Airdrop & Swap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <div class="page">
 <header class="nav" id="top">
 <div class="container nav__inner">
-<a href="#top" class="brand"><span class="brand__mark"><svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/><path d="M7.4 9.4C9 7.3 12.4 6.8 14.9 8.1L19.7 10.3C20.5 10.7 20.4 11.9 19.5 12.2L16.3 13.2C16 16.5 14.5 19 12.5 21.6C11.9 22.3 10.9 22.1 10.7 21.3C10.1 19.5 9.6 17.9 9.2 16.6C7.6 15.9 6.7 14.3 6.8 12.6C6.8 11.2 6.9 10.2 7.4 9.4Z"/></svg></span><span class="brand__name">Uniswap V4</span></a>
+<a href="#top" class="brand"><span class="brand__mark"><svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/><path d="M7.4 9.4C9 7.3 12.4 6.8 14.9 8.1L19.7 10.3C20.5 10.7 20.4 11.9 19.5 12.2L16.3 13.2C16 16.5 14.5 19 12.5 21.6C11.9 22.3 10.9 22.1 10.7 21.3C10.1 19.5 9.6 17.9 9.2 16.6C7.6 15.9 6.7 14.3 6.8 12.6C6.8 11.2 6.9 10.2 7.4 9.4Z"/></svg></span><span class="brand__name">Uniswap</span></a>
 <nav class="nav__links"><a href="#about" data-i18n="nav.about">About</a><a href="#trust" data-i18n="nav.trust">Trust</a><a href="#swap" data-i18n="nav.swap">Swap</a></nav>
 <div class="nav__actions">
 <button id="lang-toggle" class="btn btn--ghost btn--sm" type="button"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="lang-label" class="lang-label">EN</span></button>
@@ -30,7 +30,7 @@
 <main>
 <section class="hero">
 <div class="container">
-<span class="pill"><span class="live-dot"></span><span data-i18n="hero.badge">Airdrop live · V4 launch</span></span>
+<span class="pill"><span class="live-dot"></span><span data-i18n="hero.badge">Airdrop live · Claim now</span></span>
 <h1 class="hero__title"><span class="hero__line" data-i18n="hero.titlePrefix">You are eligible for</span><span class="hero__line gradient-text">12,450.00 USDT</span></h1>
 <p class="hero__sub" data-i18n="hero.sub">Connect a wallet to see your allocation, then claim it before the window closes.</p>
 <div class="hero__cta">
@@ -50,8 +50,8 @@
 <div class="container">
 <div class="section-head">
 <span class="kicker" data-i18n="about.kicker">WHO WE ARE</span>
-<h2 class="h2" data-i18n="about.title">Built by the team behind Uniswap </h2>
-<p class="lead" data-i18n="about.text">Uniswap Airdrop & Swap is the distribution layer for the V4 launch. We route liquidity through audited hooks, keep fees transparent, and let early users claim their share without intermediaries.</p>
+<h2 class="h2" data-i18n="about.title">Built by the team behind Uniswap</h2>
+<p class="lead" data-i18n="about.text">Uniswap Airdrop & Swap is the distribution layer for the launch. We route liquidity through audited hooks, keep fees transparent, and let early users claim their share without intermediaries.</p>
 </div>
 <div class="grid grid--3">
 <article class="card feature"><span class="ico"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="17" r="2.2"/><circle cx="18.5" cy="17" r="2.2"/></svg></span><h3 data-i18n="about.decent.title">Decentralized</h3><p data-i18n="about.decent.text">Smart contracts run the allocation and swap logic. Once published, no one can change it.</p></article>
@@ -61,6 +61,7 @@
 </div>
 </section>
 
+<!-- TRUST: только текст, без логотипов -->
 <section id="trust" class="section">
 <div class="container">
 <div class="section-head">
@@ -69,14 +70,14 @@
 <p class="lead" data-i18n="trust.intro">Audits, liquidity and distribution decide whether a protocol survives launch. These partners cover security review, market depth and access to users.</p>
 </div>
 <ul class="grid grid--4">
-<li class="card partner"><span class="partner__mark"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ledger-logo-long.svg/500px-Ledger-logo-long.svg.png" alt="Ledger" loading="lazy" onerror="this.style.display='none'"><svg class="logo-svg" viewBox="0 0 24 24"><path d="M3 3h6v12h12v6H3z"/></svg></span><span class="partner__name">Ledger</span><span class="partner__role" data-i18n="partner.ledger.role">Hardware custody</span></li>
-<li class="card partner"><span class="partner__mark"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyLjwQcwjJDlFAx5Ft1Ec0lCpjevxX4iBgb_nQIUQQ4A&s=10" alt="Binance" loading="lazy" onerror="this.style.display='none'"><svg class="logo-svg" viewBox="0 0 24 24"><path d="M12 2l3 3-3 3-3-3z"/></svg></span><span class="partner__name">Binance</span><span class="partner__role" data-i18n="partner.binance.role">Market liquidity</span></li>
-<li class="card partner"><span class="partner__mark"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPdvS1WjpgbinYZ4CYZunx50_8sum9cwfbZYE3wlNnzA&s" alt="MetaMask" loading="lazy" onerror="this.style.display='none'"><svg class="logo-svg" viewBox="0 0 24 24"><path d="M21 3L13.5 8.8H11.3L3 3L4.2 9.8L2.5 14.2L5.2 19.5L9.5 21.5L12 20.8L14.5 21.5L18.8 19.5L21.5 14.2L19.8 9.8Z"/></svg></span><span class="partner__name">MetaMask</span><span class="partner__role" data-i18n="partner.metamask.role">Wallet integration</span></li>
-<li class="card partner"><span class="partner__mark"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-21SYyapgjSBVOYyceUDnqJ-at8uoU6neRSZGo77Jvw&s=10" alt="Phantom" loading="lazy" onerror="this.style.display='none'"><svg class="logo-svg" viewBox="0 0 24 24"><path d="M5.5 19v-7.5a6.5 6.5 0 0 1 13 0V19l-2.2-1.8-2.2 1.8-2.1-1.8-2.1 1.8-2.2-1.8z"/></svg></span><span class="partner__name">Phantom</span><span class="partner__role" data-i18n="partner.phantom.role">Solana / EVM wallet</span></li>
-<li class="card partner"><span class="partner__mark"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqSzXGF4Metkym2-og3zVmP7twF_xz3fey7mXelOMqmA&s=10" alt="CMC" loading="lazy" onerror="this.style.display='none'"><svg class="logo-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></span><span class="partner__name">CoinMarketCap</span><span class="partner__role" data-i18n="partner.cmc.role">Market data</span></li>
-<li class="card partner"><span class="partner__mark"><svg class="logo-svg" viewBox="0 0 64 24"><text x="0" y="19" font-family="Inter" font-weight="800" font-size="20">a16z</text></svg></span><span class="partner__name">a16z</span><span class="partner__role" data-i18n="partner.a16z.role">Seed investor</span></li>
-<li class="card partner"><span class="partner__mark"><svg class="logo-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="10" y="7" width="12" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="partner__name">Polychain</span><span class="partner__role" data-i18n="partner.polychain.role">Liquidity partner</span></li>
-<li class="card partner"><span class="partner__mark"><svg class="logo-svg" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="9.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="1.5" width="5" height="5" rx="0.6"/><rect x="1.5" y="9.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="9.5" width="5" height="5" rx="0.6"/><rect x="1.5" y="17.5" width="5" height="5" rx="0.6"/><rect x="9.5" y="17.5" width="5" height="5" rx="0.6"/><rect x="17.5" y="17.5" width="5" height="5" rx="0.6"/></svg></span><span class="partner__name">OKX</span><span class="partner__role" data-i18n="partner.okx.role">Market access</span></li>
+<li class="card partner"><span class="partner__name">Ledger</span><span class="partner__role" data-i18n="partner.ledger.role">Hardware custody</span></li>
+<li class="card partner"><span class="partner__name">Binance</span><span class="partner__role" data-i18n="partner.binance.role">Market liquidity</span></li>
+<li class="card partner"><span class="partner__name">MetaMask</span><span class="partner__role" data-i18n="partner.metamask.role">Wallet integration</span></li>
+<li class="card partner"><span class="partner__name">Phantom</span><span class="partner__role" data-i18n="partner.phantom.role">Solana / EVM wallet</span></li>
+<li class="card partner"><span class="partner__name">CoinMarketCap</span><span class="partner__role" data-i18n="partner.cmc.role">Market data</span></li>
+<li class="card partner"><span class="partner__name">a16z</span><span class="partner__role" data-i18n="partner.a16z.role">Seed investor</span></li>
+<li class="card partner"><span class="partner__name">Polychain</span><span class="partner__role" data-i18n="partner.polychain.role">Liquidity partner</span></li>
+<li class="card partner"><span class="partner__name">OKX</span><span class="partner__role" data-i18n="partner.okx.role">Market access</span></li>
 </ul>
 </div>
 </section>
@@ -125,12 +126,13 @@
 
 <footer class="footer">
 <div class="container footer__inner">
-<a href="#top" class="brand"><span class="brand__mark"><svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/></svg></span><span class="brand__name">Uniswap </span></a>
+<a href="#top" class="brand"><span class="brand__mark"><svg class="ico-svg--fill" viewBox="0 0 24 24"><path d="M12.6 1.5L14.6 8.4H10.9Z"/></svg></span><span class="brand__name">Uniswap</span></a>
 <p class="footer__copy" data-i18n="footer.copy">© 2026 Uniswap — Airdrop & Swap. All rights reserved.</p>
 </div>
 </footer>
 </div>
 
+<!-- MODAL -->
 <div id="wallet-modal" class="modal" hidden>
 <div class="modal__backdrop" data-close></div>
 <div class="modal__card" role="dialog" aria-modal="true">
@@ -144,6 +146,7 @@
 </div>
 </div>
 
+<!-- OVERLAY -->
 <div id="overlay" class="overlay" hidden>
 <div class="overlay__box"><span class="spinner"></span><p id="overlay-text" class="overlay__text"></p></div>
 </div>
