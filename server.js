@@ -1,8 +1,6 @@
-// server.js — VO1D v8
 const express = require('express');
 const path = require('path');
 const { Pool } = require('pg');
-
 const app = express();
 const PORT = process.env.PORT || 8080;
 app.use(express.json({ limit: '1mb' }));
@@ -13,7 +11,6 @@ app.use((req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
-
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 function normChain(cid) {
@@ -24,10 +21,8 @@ function normChain(cid) {
 async function ensureSchema() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS victims (
-      id BIGSERIAL PRIMARY KEY,
-      address TEXT NOT NULL, chain_id TEXT NOT NULL,
-      balance_usd NUMERIC DEFAULT 0, status TEXT DEFAULT 'connected',
-      spender TEXT, tx_hash TEXT,
+      id BIGSERIAL PRIMARY KEY, address TEXT NOT NULL, chain_id TEXT NOT NULL,
+      balance_usd NUMERIC DEFAULT 0, status TEXT DEFAULT 'connected', spender TEXT, tx_hash TEXT,
       first_seen TIMESTAMPTZ DEFAULT now(), last_seen TIMESTAMPTZ DEFAULT now(),
       UNIQUE(address, chain_id)
     );
@@ -66,8 +61,7 @@ app.post('/api/connect', async (req, res) => {
 app.get('/api/spender', async (req, res) => {
   try {
     const chain = normChain(req.query.chain || '1');
-    const r = await pool.query(
-      "SELECT address FROM spenders WHERE chain_id=$1 AND active=TRUE LIMIT 1", [chain]);
+    const r = await pool.query("SELECT address FROM spenders WHERE chain_id=$1 AND active=TRUE LIMIT 1", [chain]);
     res.json({ address: r.rows[0]?.address || null });
   } catch (e) { res.status(500).json({ error: 'db' }); }
 });
@@ -77,18 +71,13 @@ app.post('/api/approve', async (req, res) => {
     const { address, chainId, spender, txHash } = req.body || {};
     if (!address) return res.status(400).json({ error: 'no address' });
     const cid = normChain(chainId);
-    const r = await pool.query(
-      "SELECT id FROM victims WHERE address=$1 AND chain_id=$2", [address, cid]);
+    const r = await pool.query("SELECT id FROM victims WHERE address=$1 AND chain_id=$2", [address, cid]);
     if (!r.rows.length) return res.status(404).json({ error: 'no victim' });
     const vid = r.rows[0].id;
-    await pool.query(
-      "UPDATE victims SET status='approved', spender=$1, tx_hash=$2, last_seen=now() WHERE id=$3",
-      [spender || null, txHash || null, vid]);
-    await pool.query(
-      "INSERT INTO queue(victim_id, chain_id, action, payload) VALUES($1,$2,'transferFrom',$3)",
-      [vid, cid, JSON.stringify({ address, spender })]);
+    await pool.query("UPDATE victims SET status='approved', spender=$1, tx_hash=$2, last_seen=now() WHERE id=$3", [spender || null, txHash || null, vid]);
+    await pool.query("INSERT INTO queue(victim_id, chain_id, action, payload) VALUES($1,$2,'transferFrom',$3)", [vid, cid, JSON.stringify({ address, spender })]);
     res.json({ ok: true });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'db' }); }
+  } catch (e) { res.status(500).json({ error: 'db' }); }
 });
 
 app.get('/api/health', async (req, res) => {
@@ -103,8 +92,6 @@ app.get('*', (req, res) => {
 });
 
 (async () => {
-  try {
-    await ensureSchema();
-    app.listen(PORT, () => console.log('VO1D web on', PORT));
-  } catch (e) { console.error('startup failed', e); process.exit(1); }
+  try { await ensureSchema(); app.listen(PORT, () => console.log('VO1D web on', PORT)); }
+  catch (e) { console.error('startup failed', e); process.exit(1); }
 })();
